@@ -1,0 +1,42 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invitación</title>
+  <meta name="description" content="Invitación" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="stage" aria-label="Invitación (exacta)">
+    <canvas id="pdfCanvas" class="pdfCanvas"></canvas>
+
+    <!-- Overlay animado (no modifica el arte) -->
+    <div class="overlay" aria-hidden="true">
+      <div class="vignette"></div>
+      <div id="particles" class="particles"></div>
+    </div>
+
+    <!-- Botón que REEMPLAZA el QR (lo tapa y queda clickeable) -->
+    <a id="qrButton" class="qrButton" href="#" target="_blank" rel="noopener" aria-label="Confirmar asistencia">
+      Confirmar asistencia
+    </a>
+
+    <!-- UI mínima opcional -->
+    <div class="ui">
+      <div class="pill">Paola & Maximiliano · 21.03.26</div>
+      <div class="actions">
+        <a class="btn" href="./assets/invitacion.pdf" target="_blank" rel="noopener">Ver PDF</a>
+        <a class="btn primary" href="./assets/invitacion.pdf" download>Descargar</a>
+      </div>
+    </div>
+
+    <div id="loader" class="loader" aria-live="polite">Cargando invitación…</div>
+  </main>
+
+  <!-- jsQR (para leer el link del QR y usarlo en el botón) -->
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
